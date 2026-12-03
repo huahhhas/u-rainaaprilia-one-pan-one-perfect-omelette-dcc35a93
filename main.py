@@ -22,11 +22,23 @@ Variations: (1) Mushroom-thyme: swap the Gruyere for sauteed mushrooms and fresh
 Tips: 1) Cold water, not milk, keeps it fluffy. 2) Low heat and a short cook stop it turning rubbery. 3) Fold while the centre still glistens; carryover heat finishes it."""
 
 
+GATE_MIN_CHARS = 1
+GATE_MAX_CHARS = 1000
+
+
 def main() -> None:
+    if not GATE_MIN_CHARS <= len(RECIPE) <= GATE_MAX_CHARS:
+        raise SystemExit(
+            f"recipe is {len(RECIPE)} characters; "
+            f"bounty gate is {GATE_MIN_CHARS}-{GATE_MAX_CHARS}"
+        )
     output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
     with open(output, "w", encoding="utf-8") as f:
         f.write(RECIPE + "\n")
+    with open(output, "r", encoding="utf-8") as f:
+        if f.read() != RECIPE + "\n":
+            raise SystemExit(f"round-trip check failed for {output}")
     print(f"Wrote {len(RECIPE) + 1} characters to {output}")
 
 
