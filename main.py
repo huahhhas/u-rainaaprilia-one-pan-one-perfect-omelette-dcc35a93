@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One Pan, One Perfect Omelette.
+"""One Pan, One Perfect Omelette (round 2).
 
 Writes a single complete omelette recipe as plain text to
 /output/entry.txt (or $ENTRY_OUTPUT when set).
@@ -8,18 +8,18 @@ Standard library only.
 
 import os
 
-RECIPE = """Golden Brown-Butter Gruyere Omelette
+RECIPE = """Smoky Chorizo & Manchego Omelette
 
-For one: 3 large eggs, 1 tbsp cold water, 1/8 tsp fine salt, a pinch of white pepper, 1 tbsp butter, 1/4 cup grated Gruyere, 1 tbsp snipped chives.
+For one: 3 large eggs, 1 tbsp milk, 1/4 tsp smoked paprika, a pinch of salt, 1 tbsp olive oil, 1/4 cup diced chorizo, 1/4 cup grated Manchego, 1 tbsp chopped parsley.
 
-1. Whisk eggs, water, salt and pepper 20 seconds, just until blended; a few streaks are fine.
-2. Melt butter in an 8-inch nonstick pan over medium-low heat, 45 seconds, until it foams and smells nutty.
-3. Pour in the eggs. Stir gently with a spatula for 20 seconds, then leave to set for 30 seconds.
-4. Sprinkle Gruyere and chives over one half. Fold, slide onto a warm plate, and rest 15 seconds off the heat.
+1. Whisk eggs, milk, paprika and salt 15 seconds until just streaky.
+2. Fry the chorizo in an 8-inch pan over medium heat, 2 minutes, until crisp and the oil turns red.
+3. Pour in the eggs, stir 15 seconds \u2014 the scramble-then-set trick \u2014 then rest 25 seconds.
+4. Scatter Manchego and parsley over half, fold, slide onto a warm plate, rest 10 seconds.
 
-Variations: (1) Mushroom-thyme: swap the Gruyere for sauteed mushrooms and fresh thyme. (2) Smoky salmon: swap the chives for dill and add 2 tbsp flaked smoked salmon.
+Variations: (1) Pepper romesco: swap chorizo for 3 tbsp chopped roasted peppers and 1 tbsp toasted almonds. (2) Breakfast hash: swap Manchego for feta, add 3 tbsp crisped diced potato.
 
-Tips: 1) Cold water, not milk, keeps it fluffy. 2) Low heat and a short cook stop it turning rubbery. 3) Fold while the centre still glistens; carryover heat finishes it."""
+Tips: 1) Crisp the chorizo first; its paprika oil seasons the eggs. 2) Pull the pan off the heat while the centre still glistens \u2014 carryover heat sets it silky, never rubbery. 3) Medium heat keeps it golden; 60 seconds is all the eggs need."""
 
 
 GATE_MIN_CHARS = 1
@@ -27,9 +27,9 @@ GATE_MAX_CHARS = 1000
 
 
 def main() -> None:
-    if not GATE_MIN_CHARS <= len(RECIPE) <= GATE_MAX_CHARS:
+    if not GATE_MIN_CHARS <= len(RECIPE) + 1 <= GATE_MAX_CHARS:
         raise SystemExit(
-            f"recipe is {len(RECIPE)} characters; "
+            f"entry file would be {len(RECIPE) + 1} characters; "
             f"bounty gate is {GATE_MIN_CHARS}-{GATE_MAX_CHARS}"
         )
     output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
