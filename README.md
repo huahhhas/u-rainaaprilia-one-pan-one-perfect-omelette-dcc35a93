@@ -4,7 +4,7 @@
 
 # One Pan, One Perfect Omelette
 
-A golden brown-butter Gruyère and chive omelette: exact amounts, timed steps and heat levels a beginner can follow, two variations (mushroom-thyme and smoky salmon), and three tips for keeping it fluffy and golden, never rubbery.
+A smoky chorizo and Manchego omelette with crisp paprika-red edges: exact amounts, timed steps and heat levels a beginner can follow, two variations (pepper romesco and breakfast hash), and three tips for keeping it fluffy and golden, never rubbery.
 
 ## Run it
 
